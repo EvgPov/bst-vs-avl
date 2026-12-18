@@ -1,0 +1,9 @@
+[project]
+name = "bst-vs-avl"
+version = "0.1.0"
+description = "Сравнение бинарного дерева поиска (BST) и AVL-дерева"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "matplotlib>=3.11.2",
+]

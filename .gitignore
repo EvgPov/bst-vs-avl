@@ -1,0 +1,17 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+
+# Виртуальное окружение
+.venv/
+
+# PyCharm
+.idea/
+
+# Кеши инструментов (появятся, если будете запускать тесты или линтеры)
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
