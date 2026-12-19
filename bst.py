@@ -1,22 +1,22 @@
 from functools import cache
 
 
-class Node:
-    def __init__(self, value: int) -> None:
+class Node[T]:
+    def __init__(self, value: T) -> None:
         self.value = value
-        self.left: Node | None = None
-        self.right: Node | None = None
+        self.left: Node[T] | None = None
+        self.right: Node[T] | None = None
 
 
-class BST:
+class BST[T]:
     def __init__(self) -> None:
-        self.root: Node | None = None
+        self.root: Node[T] | None = None
         self._height = 0
 
     @staticmethod
     @cache
-    def _subtree_height(node: Node | None) -> int:
-        """Высота поддерева рекурсией с кешем (functools.cache)"""
+    def _subtree_height(node: Node[T] | None) -> int:
+        """Высота поддерева рекурсией с кешем (functools.cache)."""
         if node is None:
             return 0
         return 1 + max(BST._subtree_height(node.left), BST._subtree_height(node.right))
@@ -28,12 +28,8 @@ class BST:
         """
         return BST._subtree_height(self.root)
 
-    def insert(self, value: int) -> None:
-        """Значения дерева в порядке возрастания (симметричный обход).
-
-                Рекурсивный: для проверок на небольших деревьях,
-                на вырожденном дереве глубже ~1000 уровней падает с RecursionError.
-                """
+    def insert(self, value: T) -> None:
+        """Вставляет значение в дерево. Повторяющиеся значения игнорируются."""
         BST._subtree_height.cache_clear()
         if self.root is None:
             self.root = Node(value)
@@ -64,7 +60,7 @@ class BST:
         """Высота дерева: число уровней. У пустого дерева 0."""
         return self._height
 
-    def search(self, value: int) -> Node | None:
+    def search(self, value: T) -> Node[T] | None:
         """Возвращает узел со значением value или None, если его нет."""
         node = self.root
         while node is not None:
@@ -76,11 +72,15 @@ class BST:
                 node = node.right
         return None
 
-    def inorder(self) -> list[int]:
-        """Значения дерева в порядке возрастания (симметричный обход)."""
-        result: list[int] = []
+    def inorder(self) -> list[T]:
+        """Значения дерева в порядке возрастания (симметричный обход).
 
-        def visit(node: Node | None) -> None:
+        Рекурсивный: для проверок на небольших деревьях,
+        на вырожденном дереве глубже ~1000 уровней падает с RecursionError.
+        """
+        result: list[T] = []
+
+        def visit(node: Node[T] | None) -> None:
             if node is None:
                 return
             visit(node.left)
