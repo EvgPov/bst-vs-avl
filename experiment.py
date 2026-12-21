@@ -1,0 +1,66 @@
+from pathlib import Path
+import time
+import csv
+from bst import BST
+from avl import AVL
+from datasets import load_words, load_numbers
+from generate_data import DATA_DIR
+
+RESULTS_DIR = Path(__file__).parent / "results"
+
+
+def run_one(path: Path) -> dict:
+    data_type, size = path.stem.rsplit("_", 1)
+    result = {
+        "type": data_type,
+        "size": int(size),
+        "bst_height": 0,
+        "avl_height": 0,
+        "bst_time": 0.0,
+        "avl_time": 0.0,
+    }
+
+    values = load_words(path) if data_type == "random_words" else load_numbers(path)
+
+    bst_tree = BST()
+    avl_tree = AVL()
+
+    start = time.perf_counter()                             # время до построения
+    for value in values:
+        bst_tree.insert(value)
+    stop = time.perf_counter()                              # время после построения
+    result["bst_time"] = round(stop - start, 6)             # время построения дерева BST
+
+    result["bst_height"] = bst_tree.height()
+
+    start = time.perf_counter()                             # время до построения
+    for value in values:
+        avl_tree.insert(value)
+    stop = time.perf_counter()                              # время после построения
+    result["avl_time"] = round(stop - start, 6)             # время построения дерева AVL
+    result["avl_height"] = avl_tree.height()
+
+    return result
+
+
+def main():
+    trees_results: list[dict] = []
+
+    RESULTS_DIR.mkdir(exist_ok=True)
+
+    for path in sorted(DATA_DIR.glob("*.txt")):
+        print(path.name)
+        trees_results.append(run_one(path))
+
+    trees_results.sort(key=lambda r: (r["type"], r["size"]))
+
+    with open(RESULTS_DIR/"results.csv", "w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=trees_results[0].keys())
+        writer.writeheader()
+        writer.writerows(trees_results)
+
+    print(f"Результаты сохранены в {RESULTS_DIR / 'results.csv'}")
+
+
+if __name__ == "__main__":
+    main()
