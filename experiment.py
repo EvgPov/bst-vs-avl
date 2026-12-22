@@ -58,8 +58,8 @@ def run_one(path: Path) -> dict:
 
     # одни и те же случайные значения ищем в обоих деревьях
     targets = random.Random(DEFAULT_SEED).sample(values, SEARCH_COUNT)
-    result["bst_search_time"] = round(measure_search(bst_tree, targets), 9)
-    result["avl_search_time"] = round(measure_search(avl_tree, targets), 9)
+    result["bst_search_time"] = f"{measure_search(bst_tree, targets):.9f}"
+    result["avl_search_time"] = f"{measure_search(avl_tree, targets):.9f}"
 
     return result
 
