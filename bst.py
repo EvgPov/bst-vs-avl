@@ -36,7 +36,7 @@ class BST[T]:
             self._height = 1
             return
 
-        depth = 1
+        depth = 1                       # глубина текущего узла
         node = self.root
         while True:
             if value == node.value:
